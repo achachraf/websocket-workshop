@@ -26,6 +26,7 @@ export function SlideActionsProvider({ children }: { children: ReactNode }) {
 
   const resetActions = useCallback(() => {
     setCurrentActionIndex(0);
+    setTotalActionsState(0);
   }, []);
 
   const hasNextAction = useCallback(() => {

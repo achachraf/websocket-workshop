@@ -9,7 +9,7 @@ export default function UseCasesSlide() {
   const { currentActionIndex, setTotalActions } = useSlideActions();
 
   useEffect(() => {
-    setTotalActions(1);
+    setTotalActions(2);
   }, [setTotalActions]);
 
   const isPanelVisible = (panelIndex: number) => currentActionIndex > panelIndex;
@@ -111,7 +111,7 @@ export default function UseCasesSlide() {
         ))}
       </RevealablePanel>
 
-      <div className="mt-12 bg-gradient-to-r from-purple-50 to-blue-50 rounded-2xl p-8 shadow-lg">
+      <RevealablePanel isVisible={isPanelVisible(1)} className="mt-12 bg-gradient-to-r from-purple-50 to-blue-50 rounded-2xl p-8 shadow-lg">
         <EditableText
           contentKey="useCases.commonTitle"
           as="h3"
@@ -123,7 +123,7 @@ export default function UseCasesSlide() {
           className="text-lg text-gray-700 text-center max-w-3xl mx-auto"
           multiline
         />
-      </div>
+      </RevealablePanel>
     </div>
   );
 }

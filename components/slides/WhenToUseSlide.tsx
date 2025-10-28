@@ -9,7 +9,7 @@ export default function WhenToUseSlide() {
   const { currentActionIndex, setTotalActions } = useSlideActions();
 
   useEffect(() => {
-    setTotalActions(2);
+    setTotalActions(3);
   }, [setTotalActions]);
 
   const isPanelVisible = (panelIndex: number) => currentActionIndex > panelIndex;
@@ -181,7 +181,7 @@ export default function WhenToUseSlide() {
         </RevealablePanel>
       </div>
 
-      <div className="bg-gradient-to-r from-purple-100 to-pink-100 rounded-2xl p-8 shadow-lg">
+      <RevealablePanel isVisible={isPanelVisible(2)} className="bg-gradient-to-r from-purple-100 to-pink-100 rounded-2xl p-8 shadow-lg">
         <div className="flex items-start gap-4">
           <div className="text-4xl flex-shrink-0">💡</div>
           <div>
@@ -217,7 +217,7 @@ export default function WhenToUseSlide() {
             </ul>
           </div>
         </div>
-      </div>
+      </RevealablePanel>
     </div>
   );
 }
