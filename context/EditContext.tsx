@@ -1,0 +1,428 @@
+'use client';
+
+import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+
+interface EditContextType {
+  isEditMode: boolean;
+  setIsEditMode: (value: boolean) => void;
+  content: Record<string, any>;
+  updateContent: (key: string, value: any) => void;
+}
+
+const EditContext = createContext<EditContextType | undefined>(undefined);
+
+const defaultContent = {
+  intro: {
+    title: 'WebSocket',
+    subtitle: 'La communication temps réel sur le web',
+    tagline: 'Comprendre, comparer et choisir la bonne technologie',
+  },
+  motivation: {
+    title: 'Pourquoi',
+    titleHighlight: 'WebSocket ?',
+    problemsTitle: 'Les Problèmes HTTP',
+    problem1Title: 'Polling constant',
+    problem1Desc: 'Le client demande sans cesse "Y a-t-il du nouveau?"',
+    problem2Title: 'Latence élevée',
+    problem2Desc: 'Délai entre les requêtes et les réponses',
+    problem3Title: 'Overhead important',
+    problem3Desc: 'Headers HTTP répétés à chaque requête',
+    solutionsTitle: 'La Solution WebSocket',
+    solution1Title: 'Communication instantanée',
+    solution1Desc: 'Le serveur pousse les données dès qu\'elles sont disponibles',
+    solution2Title: 'Connexion persistante',
+    solution2Desc: 'Une seule connexion pour tous les échanges',
+    solution3Title: 'Performances optimales',
+    solution3Desc: 'Moins de bande passante, plus de réactivité',
+    conclusion: 'WebSocket = Communication bidirectionnelle + Temps réel',
+  },
+  httpBasics: {
+    title: 'HTTP : Request / Response',
+    subtitle: 'Le fondement du web',
+    overviewTitle: 'C\'est quoi HTTP ?',
+    overviewDesc1: 'HTTP (HyperText Transfer Protocol) est le protocole fondamental du web. C\'est un protocole de requête-réponse où le client demande quelque chose et le serveur répond.',
+    overviewDesc2: 'Chaque interaction nécessite une nouvelle connexion (ou réutilise une connexion mais le pattern est toujours : une requête attend une réponse).',
+    advantagesTitle: 'Avantages',
+    advantage1: 'Simple à mettre en œuvre',
+    advantage2: 'Stateless - pas d\'état entre requêtes',
+    advantage3: 'Cacheable - optimisé pour le cache',
+    advantage4: 'Compatible partout sur le web',
+    limitationsTitle: 'Limitations',
+    limitation1: 'Unidirectionnel - client initie, serveur répond',
+    limitation2: 'Headers volumineux à chaque requête (~400+ bytes)',
+    limitation3: 'Latence - nouvelle connexion = délai',
+    limitation4: 'Inefficace pour temps réel',
+    flowTitle: 'Flux de Communication',
+    step1Title: 'Client envoie une requête',
+    step1Desc: 'GET /api/users, POST /api/login, etc.',
+    step2Title: 'Serveur traite la requête',
+    step2Desc: 'Accès base de données, logique métier, etc.',
+    step3Title: 'Serveur envoie la réponse',
+    step3Desc: '200 OK, 404 Not Found, données JSON, etc.',
+    step4Title: 'Client reçoit et traite',
+    step4Desc: 'Affichage, mise à jour de l\'interface, etc.',
+    step5Title: 'Connexion fermée',
+    step5Desc: 'Fin de la communication jusqu\'à la prochaine requête',
+    useCasesTitle: 'Cas d\'usage HTTP',
+    useCase1Title: 'Pages web',
+    useCase1Desc: 'Chargement classique de pages',
+    useCase2Title: 'Ressources statiques',
+    useCase2Desc: 'CSS, JS, images',
+    useCase3Title: 'API REST',
+    useCase3Desc: 'Récupération de données',
+  },
+  httpFlow: {
+    title: 'HTTP : Request / Response',
+    subtitle: 'Chaque échange nécessite une nouvelle connexion complète',
+  },
+  websocketBasics: {
+    title: 'WebSocket : Connexion Persistante',
+    subtitle: 'Communication bidirectionnelle en temps réel',
+    overviewTitle: 'C\'est quoi WebSocket ?',
+    overviewDesc1: 'WebSocket est un protocole de communication bidirectionnel et persistent. Contrairement à HTTP, une fois la connexion établie, elle reste ouverte et les deux parties (client et serveur) peuvent s\'envoyer des messages à tout moment, sans attendre de réponse.',
+    overviewDesc2: 'C\'est comme passer d\'une conversation par email (HTTP) à un appel téléphonique (WebSocket) - la ligne reste ouverte et vous pouvez parler librement dans les deux sens.',
+    advantagesTitle: 'Avantages',
+    advantage1: 'Bidirectionnel - client ↔ serveur simultanément',
+    advantage2: 'Très rapide - 1-5ms par message',
+    advantage3: 'Headers légers - 2-6 bytes par message',
+    advantage4: 'Temps réel - parfait pour live updates',
+    advantage5: 'Efficace - peu de surcharge réseau',
+    considerationsTitle: 'Considérations',
+    consideration1: 'Plus complexe à implémenter',
+    consideration2: 'Gestion d\'état - connexion persistante',
+    consideration3: 'Ressources serveur - chaque connexion consomme',
+    consideration4: 'Moins de cache que HTTP',
+    flowTitle: 'Flux de Communication',
+    step1Title: 'Handshake WebSocket',
+    step1Desc: 'Client envoie une requête HTTP spéciale pour passer à WebSocket',
+    step2Title: 'Connexion établie',
+    step2Desc: 'Le serveur accepte et la connexion WebSocket est ouverte',
+    step3Title: 'Communication bidirectionnelle',
+    step3Desc: 'Client et serveur peuvent envoyer des messages à tout moment',
+    step4Title: 'Connexion persistante',
+    step4Desc: 'Reste ouverte jusqu\'à ce que l\'une des parties la ferme',
+    useCasesTitle: 'Cas d\'usage WebSocket',
+    useCase1Title: 'Chat en temps réel',
+    useCase1Desc: 'Messages instantanés',
+    useCase2Title: 'Données temps réel',
+    useCase2Desc: 'Graphiques, prix, scores',
+    useCase3Title: 'Jeux multiplayers',
+    useCase3Desc: 'Synchronisation temps réel',
+    useCase4Title: 'Notifications push',
+    useCase4Desc: 'Alertes instantanées',
+    useCase5Title: 'Collaboration',
+    useCase5Desc: 'Documents partagés',
+    useCase6Title: 'Live streaming',
+    useCase6Desc: 'Transmission données',
+  },
+  wsFlow: {
+    title: 'WebSocket : Connexion Persistante',
+    subtitle: 'Une seule connexion pour de multiples échanges bidirectionnels',
+  },
+  comparison: {
+    title: 'HTTP vs WebSocket',
+    subtitle: 'Comparaison technique détaillée',
+    headerCriteria: 'Critère',
+    headerHttp: 'HTTP',
+    headerWebSocket: 'WebSocket',
+    row1Aspect: 'Type de connexion',
+    row1Http: 'Courte durée (request/response)',
+    row1WebSocket: 'Persistante (full-duplex)',
+    row2Aspect: 'Communication',
+    row2Http: 'Unidirectionnelle (client → serveur)',
+    row2WebSocket: 'Bidirectionnelle (client ⟷ serveur)',
+    row3Aspect: 'Headers',
+    row3Http: 'Répétés à chaque requête (~500-800 bytes)',
+    row3WebSocket: 'Une seule fois au handshake (~2-6 bytes par message)',
+    row4Aspect: 'Latence',
+    row4Http: 'Haute (nouveau handshake TCP/TLS)',
+    row4WebSocket: 'Très basse (connexion établie)',
+    row5Aspect: 'Push serveur',
+    row5Http: 'Impossible (polling requis)',
+    row5WebSocket: 'Natif',
+    row6Aspect: 'Compatibilité',
+    row6Http: 'Universelle (tous les serveurs)',
+    row6WebSocket: 'Bonne (navigateurs modernes)',
+    row7Aspect: 'Caching',
+    row7Http: 'Excellent (CDN, browser, proxies)',
+    row7WebSocket: 'Pas de caching',
+    row8Aspect: 'Complexité',
+    row8Http: 'Simple (stateless)',
+    row8WebSocket: 'Plus complexe (stateful)',
+    httpWinsTitle: 'HTTP excelle en...',
+    httpWin1: '✓ Compatibilité universelle',
+    httpWin2: '✓ Caching efficace',
+    httpWin3: '✓ Simplicité d\'implémentation',
+    wsWinsTitle: 'WebSocket excelle en...',
+    wsWin1: '✓ Communication bidirectionnelle',
+    wsWin2: '✓ Très basse latence',
+    wsWin3: '✓ Push serveur natif',
+  },
+  httpFlowDemo: {
+    step1Title: 'Initialisation',
+    step1Desc: 'Le client décide d\'envoyer une requête',
+    step2Title: 'Client envoie la requête',
+    step2Desc: 'La requête HTTP est envoyée au serveur',
+    step2Label: 'GET /api/data',
+    step3Title: 'Serveur reçoit',
+    step3Desc: 'Le serveur traite la requête',
+    step3Label: 'Traitement...',
+    step4Title: 'Serveur répond',
+    step4Desc: 'La réponse est envoyée au client',
+    step5Title: 'Client reçoit la réponse',
+    step5Desc: 'Le client traite les données',
+    step5Label: '200 OK',
+    step6Title: 'Client traite',
+    step6Desc: 'Affichage et mise à jour de l\'interface',
+    step6Label: 'Données affichées',
+    step7Title: 'Connexion fermée',
+    step7Desc: 'La connexion TCP se termine',
+    problem1Title: 'Unidirectionnel',
+    problem1Desc: 'Seul le client peut initier',
+    problem2Title: 'Headers volumineux',
+    problem2Desc: '400+ bytes à chaque requête',
+    problem3Title: 'Latence haute',
+    problem3Desc: 'Nouveau handshake à chaque fois',
+  },
+  wsFlowDemo: {
+    step1Title: 'Handshake WebSocket',
+    step1Desc: 'Client demande l\'upgrade vers WebSocket',
+    step1Label: 'Upgrade request',
+    step2Title: 'Connexion établie',
+    step2Desc: 'Connexion WebSocket bidirectionnelle ouverte',
+    step3Title: 'Client envoie un message',
+    step3Desc: 'Message instantanément transmis au serveur',
+    step3Label: 'Message push',
+    step4Title: 'Serveur reçoit et répond',
+    step4Desc: 'Réponse instantanée sans délai',
+    step4Label: 'Message push',
+    step5Title: 'Serveur envoie un message',
+    step5Desc: 'Le serveur peut envoyer sans attendre',
+    step5Label: 'Message push',
+    step6Title: 'Client reçoit',
+    step6Desc: 'Message reçu et affiché instantanément',
+    step6Label: 'Message reçu',
+    step7Title: 'Connexion persistante',
+    step7Desc: 'Reste ouverte pour multiples échanges',
+    advantage1Title: 'Bidirectionnel',
+    advantage1Desc: 'Client et serveur peuvent envoyer',
+    advantage2Title: 'Très bas overhead',
+    advantage2Desc: '2-6 bytes par message',
+    advantage3Title: 'Très rapide',
+    advantage3Desc: '1-5ms de latence',
+  },
+  chatDemo: {
+    title: 'Démo Interactive : Chat en Temps Réel',
+    subtitle: 'Observez la différence de trafic réseau entre HTTP Polling et WebSocket',
+    httpTitle: 'HTTP avec Polling',
+    httpDesc: 'Le client envoie des requêtes toutes les 100ms',
+    pollingIndicator: 'Polling actif',
+    waitingMessages: 'En attente de messages...',
+    networkActivity: 'Activité Réseau',
+    httpStatsLabel: 'Requêtes envoyées',
+    httpWasteLabel: 'Dont',
+    uselessRequests: 'requêtes inutiles (polling sans nouvelles données)',
+    wsTitle: 'WebSocket',
+    wsDesc: 'Une connexion persistante bidirectionnelle',
+    wsConnected: 'Connecté',
+    wsStatsLabel: 'Messages envoyés',
+    wsEfficiency: '✓ 100% des messages contiennent des données utiles',
+    startButton: 'Démarrer la démo',
+    runningButton: 'Démo en cours...',
+    summaryTitle: 'Résumé de la Performance',
+    stat1Title: 'Multiplier des requêtes',
+    stat1Desc: 'Ratio HTTP vs WebSocket',
+    stat2Title: 'Requêtes inutiles',
+    stat2Desc: 'Pourcentage d\'overhead',
+    stat3Title: 'Efficacité WebSocket',
+    stat3Desc: 'Zéro requête inutile',
+  },
+  javaWs: {
+    title: 'WebSocket en Java',
+    subtitle: 'Implémentation avec l\'API Standard Java EE',
+    tabServer: 'Serveur',
+    tabClient: 'Client',
+    tabConfig: 'Configuration',
+    annotationsTitle: 'Annotations Principales',
+    annotation1Desc: 'Définit un endpoint WebSocket',
+    annotation2Desc: 'Appelée lors de la connexion',
+    annotation3Desc: 'Appelée à la réception d\'un message',
+    annotation4Desc: 'Appelée à la fermeture de la connexion',
+    annotation5Desc: 'Appelée en cas d\'erreur',
+    featuresTitle: 'Caractéristiques',
+    feature1: 'Annotations simples et intuitives',
+    feature2: 'Support natif du broadcasting (envoi à plusieurs clients)',
+    feature3: 'Gestion automatique des erreurs et fermetures',
+    feature4: 'Compatible avec tous les serveurs Java EE modernes',
+    feature5: 'Pas de configuration complexe requise',
+    deploymentTitle: 'Déploiement',
+    serversLabel: 'Serveurs Supportés',
+    serversList: 'Tomcat 8+, JBoss, Jetty, etc.',
+    urlLabel: 'Format URL',
+    urlExample: 'ws://localhost:8080/app/chat',
+    versionLabel: 'Version Min.',
+    versionInfo: 'Java 7+, EE 7+',
+  },
+  polling: {
+    title: 'Le Polling HTTP',
+    subtitle: 'Pourquoi est-ce inefficace ?',
+    problemTitle: 'Le Problème du Polling HTTP',
+    problemDesc1: 'Le client doit faire des requêtes HTTP répétées pour vérifier s\'il y a du nouveau contenu.',
+    problemDesc2: 'Le serveur répond à chaque fois, même s\'il n\'y a rien de neuf - gaspillage de bande passante.',
+    problemQuote: '"Y a-t-il du nouveau ?" demande le client toutes les 100ms...',
+    solutionTitle: 'La Solution Primitive : HTTP Polling',
+    solutionDesc1: 'Le client envoie une requête HTTP à intervalle régulier (ex: toutes les 100ms).',
+    solutionDesc2: 'Le serveur répond avec les nouvelles données s\'il y en a, sinon répond vide.',
+    solutionExTitle: 'Exemples d\'implémentation polling :',
+    solutionEx1: 'setInterval(() => fetch(\'/api/messages\'), 100)',
+    solutionEx2: 'xhr.open(\'GET\', \'/api/updates\', true)',
+    solutionEx3: 'jQuery.get(\'/api/data\', callback)',
+    issuesTitle: 'Pourquoi Polling n\'est Pas Idéal',
+    issue1Title: 'Latence variable',
+    issue1Desc: 'Délai entre la génération du message et sa réception (jusqu\'à l\'intervalle de polling)',
+    issue2Title: 'Surcharge réseau',
+    issue2Desc: 'Centaines de requêtes par seconde pour chaque client = impact serveur énorme',
+    issue3Title: 'Inefficacité',
+    issue3Desc: 'La plupart des requêtes n\'apportent aucune donnée nouvelle',
+    wsTitle: 'La Vraie Solution : WebSocket',
+    wsDesc: 'Une connexion persistante où le serveur peut POUSSER les données dès qu\'elles sont disponibles, sans que le client ne demande.',
+    wsClientLabel: 'Client connecté',
+    wsServerLabel: 'Serveur',
+    wsFooter: 'WebSocket = Communication instantanée sans gaspillage',
+  },
+  useCases: {
+    title: 'Cas d\'Usage WebSocket',
+    subtitle: 'Quand utiliser les WebSockets dans vos applications ?',
+    case1Title: 'Chat et Messagerie',
+    case1Desc: 'Communication instantanée entre utilisateurs',
+    case1Ex1: 'Facebook Messenger',
+    case1Ex2: 'Slack',
+    case1Ex3: 'Discord',
+    case2Title: 'Données en Temps Réel',
+    case2Desc: 'Affichage live des mises à jour',
+    case2Ex1: 'Graphiques financiers',
+    case2Ex2: 'Tableaux de bord',
+    case2Ex3: 'Prix crypto',
+    case3Title: 'Jeux Multijoueurs',
+    case3Desc: 'Synchronisation instantanée des états',
+    case3Ex1: 'Jeux d\'action',
+    case3Ex2: 'Jeux de stratégie',
+    case3Ex3: 'Jeux de puzzle temps réel',
+    case4Title: 'Notifications Push',
+    case4Desc: 'Alertes instantanées à l\'utilisateur',
+    case4Ex1: 'Notifications Twitter',
+    case4Ex2: 'Alertes système',
+    case4Ex3: 'Mises à jour en direct',
+    case5Title: 'Collaboration en Temps Réel',
+    case5Desc: 'Édition collaborative de documents',
+    case5Ex1: 'Google Docs',
+    case5Ex2: 'Figma',
+    case5Ex3: 'Notion',
+    case6Title: 'Live Streaming',
+    case6Desc: 'Streaming de contenu avec commentaires',
+    case6Ex1: 'YouTube Live',
+    case6Ex2: 'Twitch',
+    case6Ex3: 'Conférences en direct',
+    commonTitle: 'Point Commun',
+    commonDesc: '💡 Tous ces cas nécessitent une communication RAPIDE et BIDIRECTIONNELLE',
+  },
+  whenToUse: {
+    title: 'Quand utiliser quoi ?',
+    wsTitle: 'Utilisez WebSocket quand...',
+    wsReason1: 'Vous avez besoin de communication bidirectionnelle temps réel',
+    wsReason2: 'Le serveur doit pouvoir pousser des données au client',
+    wsReason3: 'La latence doit être minimale (< 100ms)',
+    wsReason4: 'Vous avez de nombreux échanges fréquents',
+    wsReason5: 'Vous avez besoin de garder l\'état de la connexion',
+    wsExTitle: 'Exemples :',
+    wsEx1: 'Chat',
+    wsEx2: 'Notifications',
+    wsEx3: 'Jeux',
+    wsEx4: 'Collaboration',
+    httpTitle: 'Utilisez HTTP quand...',
+    httpReason1: 'Les requêtes sont ponctuelles et occasionnelles',
+    httpReason2: 'Vous avez besoin de caching (CDN)',
+    httpReason3: 'La simplicité est importante',
+    httpReason4: 'Vous servez des ressources statiques',
+    httpReason5: 'La compatibilité maximale est critique',
+    httpExTitle: 'Exemples :',
+    httpEx1: 'API REST',
+    httpEx2: 'Téléchargement de fichiers',
+    httpEx3: 'Pages web',
+    httpEx4: 'Services d\'authentification',
+    bothTitle: 'Utilisez LES DEUX quand...',
+    bothIntro: 'C\'est souvent la meilleure approche !',
+    bothPoint1: 'Utilisez HTTP pour les requêtes initiales et les opérations CRUD',
+    bothPoint2: 'Utilisez WebSocket pour les mises à jour temps réel et notifications',
+  },
+  conclusion: {
+    title: 'En résumé',
+    keyPoint1Title: 'Le bon outil',
+    keyPoint1Desc: 'Choisissez la technologie adaptée à votre cas d\'usage',
+    keyPoint2Title: 'Temps réel',
+    keyPoint2Desc: 'WebSocket excelle pour la communication bidirectionnelle',
+    keyPoint3Title: 'Performance',
+    keyPoint3Desc: 'Moins de latence, moins de bande passante',
+    keyPointsTitle: 'Points clés à retenir',
+    keyPoint1: 'HTTP reste excellent pour les requêtes classiques et le caching',
+    keyPoint2: 'WebSocket brille pour les updates en temps réel',
+    keyPoint3: 'Les deux peuvent coexister dans la même application',
+    keyPoint4: 'Choisissez selon vos besoins réels, pas par hype',
+    thanks: 'Merci !',
+    question: 'Des questions ?',
+  },
+};
+
+export function EditProvider({ children }: { children: ReactNode }) {
+  const [isEditMode, setIsEditMode] = useState(false);
+  const [content, setContent] = useState<Record<string, any>>(defaultContent);
+
+  // Load from localStorage on mount
+  useEffect(() => {
+    const saved = localStorage.getItem('presentation-content');
+    if (saved) {
+      try {
+        setContent(JSON.parse(saved));
+      } catch (e) {
+        console.error('Failed to parse saved content', e);
+      }
+    }
+  }, []);
+
+  // Save to localStorage on content change
+  useEffect(() => {
+    localStorage.setItem('presentation-content', JSON.stringify(content));
+  }, [content]);
+
+  const updateContent = (key: string, value: any) => {
+    setContent((prev) => {
+      const keys = key.split('.');
+      const newContent = { ...prev };
+      let current: any = newContent;
+
+      for (let i = 0; i < keys.length - 1; i++) {
+        if (!current[keys[i]]) {
+          current[keys[i]] = {};
+        }
+        current = current[keys[i]];
+      }
+
+      current[keys[keys.length - 1]] = value;
+      return newContent;
+    });
+  };
+
+  return (
+    <EditContext.Provider value={{ isEditMode, setIsEditMode, content, updateContent }}>
+      {children}
+    </EditContext.Provider>
+  );
+}
+
+export function useEdit() {
+  const context = useContext(EditContext);
+  if (!context) {
+    throw new Error('useEdit must be used within EditProvider');
+  }
+  return context;
+}
