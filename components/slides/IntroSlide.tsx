@@ -33,6 +33,12 @@ export default function IntroSlide() {
         as="p"
         className="text-xl text-gray-500 mt-12 italic"
       />
+
+      <div className="mt-16 pt-8 border-t border-gray-300">
+        <p className="text-lg text-gray-600 font-medium">
+          Présenté par <span className="font-bold text-gray-800">Achraf ACHKARI-BEGDOURI</span>
+        </p>
+      </div>
     </div>
   );
 }

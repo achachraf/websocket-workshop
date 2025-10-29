@@ -66,7 +66,7 @@ export default function MotivationSlide() {
       {
         icon: '🚀',
         title: 'Communication instantanée',
-        description: 'Le serveur pousse les données dès qu\'elles sont disponibles',
+        description: 'Envoi et réception en temps réel',
         color: 'from-green-500 to-emerald-500',
         index: 1,
       },
@@ -106,6 +106,7 @@ export default function MotivationSlide() {
           />
         </span>
       </h2>
+      <p className="text-center text-gray-500 italic text-lg mb-8">SPOILER</p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
         {/* Problems */}

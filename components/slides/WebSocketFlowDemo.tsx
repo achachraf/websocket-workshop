@@ -8,46 +8,76 @@ export default function WebSocketFlowDemo() {
 
   const steps = [
     {
-      titleKey: 'wsFlowDemo.step1Title',
-      descKey: 'wsFlowDemo.step1Desc',
-      packetPosition: 'top-[35%]',
-      packetLabelKey: 'wsFlowDemo.step1Label',
+      title: 'État Initial',
+      desc: 'Le client et le serveur sont déconnectés',
+      showRequest: false,
+      showResponse: false,
+      isConnected: false,
     },
     {
-      titleKey: 'wsFlowDemo.step2Title',
-      descKey: 'wsFlowDemo.step2Desc',
-      packetPosition: null,
-      packetLabel: null,
+      title: 'Handshake (HTTP Upgrade)',
+      desc: 'Le client initie la connexion WebSocket via une requête HTTP Upgrade',
+      showRequest: true,
+      showResponse: false,
+      isConnected: false,
+      requestLabel: 'HTTP Upgrade',
     },
     {
-      titleKey: 'wsFlowDemo.step3Title',
-      descKey: 'wsFlowDemo.step3Desc',
-      packetPosition: 'top-[45%]',
-      packetLabelKey: 'wsFlowDemo.step3Label',
+      title: 'Connexion Établie',
+      desc: 'La connexion persistante est maintenant ouverte - reste ouverte pour la communication bidirectionnelle',
+      showRequest: false,
+      showResponse: false,
+      isConnected: true,
     },
     {
-      titleKey: 'wsFlowDemo.step4Title',
-      descKey: 'wsFlowDemo.step4Desc',
-      packetPosition: 'top-[55%]',
-      packetLabelKey: 'wsFlowDemo.step4Label',
+      title: 'Client → Serveur',
+      desc: 'Le client envoie un message via la connexion ouverte',
+      showRequest: true,
+      showResponse: false,
+      isConnected: true,
+      requestLabel: 'Message 1',
     },
     {
-      titleKey: 'wsFlowDemo.step5Title',
-      descKey: 'wsFlowDemo.step5Desc',
-      packetPosition: 'top-[45%]',
-      packetLabelKey: 'wsFlowDemo.step5Label',
+      title: 'Serveur → Client',
+      desc: 'Le serveur répond via la même connexion ouverte',
+      showRequest: false,
+      showResponse: true,
+      isConnected: true,
+      responseLabel: 'Réponse 1',
     },
     {
-      titleKey: 'wsFlowDemo.step6Title',
-      descKey: 'wsFlowDemo.step6Desc',
-      packetPosition: 'top-[55%]',
-      packetLabelKey: 'wsFlowDemo.step6Label',
+      title: 'Push Serveur',
+      desc: 'Le serveur peut pousser des données à tout moment sans requête du client',
+      showRequest: false,
+      showResponse: true,
+      isConnected: true,
+      responseLabel: 'Push Serveur',
+      highlight: 'server',
     },
     {
-      titleKey: 'wsFlowDemo.step7Title',
-      descKey: 'wsFlowDemo.step7Desc',
-      packetPosition: null,
-      packetLabel: null,
+      title: 'Client → Serveur',
+      desc: 'Le client envoie un autre message (pas besoin de reconnexion)',
+      showRequest: true,
+      showResponse: false,
+      isConnected: true,
+      requestLabel: 'Message 2',
+    },
+    {
+      title: 'Flux Bidirectionnel',
+      desc: 'Les deux peuvent envoyer des messages à tout moment via la même connexion persistante',
+      showRequest: true,
+      showResponse: true,
+      isConnected: true,
+      requestLabel: 'Message 3',
+      responseLabel: 'Réponse 2',
+      highlight: 'both',
+    },
+    {
+      title: 'Toujours Connecté',
+      desc: 'La connexion reste ouverte - prête pour d\'autres messages dans les deux sens',
+      showRequest: false,
+      showResponse: false,
+      isConnected: true,
     },
   ];
 
@@ -67,167 +97,138 @@ export default function WebSocketFlowDemo() {
     setCurrentStep(0);
   };
 
-  const isConnected = currentStep >= 1;
+  const step = steps[currentStep];
 
   return (
     <div className="w-full max-w-5xl mx-auto">
-      <div className="mb-6">
-        <EditableText
-          contentKey="wsFlow.title"
-          as="h3"
-          className="text-2xl font-bold text-gray-900 mb-2"
-        />
-        <EditableText
-          contentKey="wsFlow.subtitle"
-          as="p"
-          className="text-base text-gray-600"
-        />
+      <div className="mb-8">
+        <h3 className="text-3xl font-bold text-gray-900 mb-2">Flux WebSocket</h3>
+        <p className="text-lg text-gray-600">Connexion bidirectionnelle persistante (un handshake, communication continue)</p>
       </div>
 
       {/* Main visualization */}
-      <div className="bg-white rounded-lg shadow-lg p-6 mb-6 border border-gray-200 relative">
-        {isConnected && (
+      <div className="bg-gradient-to-br from-teal-50 to-cyan-50 rounded-xl shadow-xl p-8 mb-8 border-2 border-teal-200 relative">
+
+        {/* Connection status indicator */}
+        {step.isConnected && (
           <div className="absolute top-4 right-4 z-20">
-            <div className="flex items-center gap-2 bg-[#00A3A8] text-white px-3 py-1.5 rounded-lg text-xs font-semibold shadow">
-              <div className="w-2 h-2 bg-white rounded-full"></div>
-              Connecté
+            <div className="flex items-center gap-2 bg-[#00A3A8] text-white px-4 py-2 rounded-lg shadow-lg">
+              <div className="w-3 h-3 bg-white rounded-full animate-pulse"></div>
+              <span className="font-bold">Connecté</span>
             </div>
           </div>
         )}
 
-        <div className="relative h-[450px] flex flex-col justify-between">
+        <div className="relative h-[400px] flex items-center justify-between px-12">
+
           {/* Client */}
-          <div className="relative z-10">
-            <div className="flex flex-col items-center">
-              <div className={`w-28 h-28 rounded-lg flex items-center justify-center shadow-md transition-all duration-500 ${
-                [2, 4].includes(currentStep)
-                  ? 'bg-[#9B2B4C] scale-105'
-                  : 'bg-[#B55167]'
-              }`}>
-                <svg className="w-14 h-14 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <p className="mt-2 text-base font-semibold text-gray-800">Client</p>
+          <div className="relative z-20">
+            <div className={`w-32 h-32 rounded-2xl flex items-center justify-center shadow-xl transition-all duration-500 ${
+              step.showRequest || step.highlight === 'both'
+                ? 'bg-[#9B2B4C] scale-110 ring-4 ring-[#9B2B4C] ring-opacity-50'
+                : 'bg-[#B55167]'
+            }`}>
+              <svg className="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
             </div>
+            <p className="mt-3 text-lg font-bold text-gray-800 text-center">Client</p>
           </div>
 
           {/* Connection line */}
-          <div className="absolute left-1/2 top-0 bottom-0 w-1 -translate-x-1/2 bg-gray-300 rounded-full">
-            {isConnected && (
-              <div className="absolute inset-0 bg-[#00A3A8] rounded-full opacity-70"></div>
-            )}
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-2">
+            <div className={`w-full h-full rounded-full transition-all duration-500 ${
+              step.isConnected
+                ? 'bg-gradient-to-r from-[#00A3A8] to-[#00D4DB] opacity-80 shadow-lg'
+                : 'bg-gray-300 opacity-30'
+            }`}>
+              {step.isConnected && (
+                <div className="w-full h-full bg-gradient-to-r from-transparent via-white to-transparent opacity-30 animate-pulse"></div>
+              )}
+            </div>
           </div>
 
-          {/* Animated packet */}
-          {steps[currentStep].packetPosition && steps[currentStep].packetLabelKey && (
-            <div className={`absolute left-1/2 -translate-x-1/2 ${steps[currentStep].packetPosition} transition-all duration-700 ease-in-out z-20`}>
-              <div className={`px-5 py-3 rounded-lg shadow-lg bg-[#00A3A8] text-white font-semibold text-sm whitespace-nowrap`}>
-                <EditableText
-                  contentKey={steps[currentStep].packetLabelKey}
-                  as="span"
-                  className="text-white font-semibold text-sm"
-                />
+          {/* Request animation */}
+          {step.showRequest && (
+            <div className="absolute left-[30%] top-[40%] -translate-y-1/2 z-30">
+              <div className="flex items-center gap-2 animate-pulse">
+                <div className="bg-[#9B2B4C] text-white px-4 py-2 rounded-lg shadow-lg font-semibold text-sm">
+                  {step.requestLabel}
+                </div>
+                <div className="text-[#9B2B4C] text-4xl font-bold">→</div>
+              </div>
+            </div>
+          )}
+
+          {/* Response animation */}
+          {step.showResponse && (
+            <div className="absolute right-[30%] top-[60%] -translate-y-1/2 z-30">
+              <div className="flex items-center gap-2 animate-pulse">
+                <div className="text-[#00A3A8] text-4xl font-bold">←</div>
+                <div className="bg-[#00A3A8] text-white px-4 py-2 rounded-lg shadow-lg font-semibold text-sm">
+                  {step.responseLabel}
+                </div>
               </div>
             </div>
           )}
 
           {/* Server */}
-          <div className="relative z-10">
-            <div className="flex flex-col items-center">
-              <div className={`w-28 h-28 rounded-lg flex items-center justify-center shadow-md transition-all duration-500 ${
-                [3, 5].includes(currentStep)
-                  ? 'bg-[#00A3A8] scale-105'
-                  : 'bg-[#33B5B9]'
-              }`}>
-                <svg className="w-14 h-14 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
-                </svg>
-              </div>
-              <p className="mt-2 text-base font-semibold text-gray-800">Serveur</p>
+          <div className="relative z-20">
+            <div className={`w-32 h-32 rounded-2xl flex items-center justify-center shadow-xl transition-all duration-500 ${
+              step.showResponse || step.highlight === 'server' || step.highlight === 'both' || step.isConnected
+                ? 'bg-[#00A3A8] scale-110 ring-4 ring-[#00A3A8] ring-opacity-50'
+                : 'bg-[#33B5B9]'
+            }`}>
+              <svg className="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
+              </svg>
             </div>
+            <p className="mt-3 text-lg font-bold text-gray-800 text-center">Serveur</p>
           </div>
+
         </div>
       </div>
 
       {/* Current step info */}
-      <div className="bg-gray-50 rounded-lg p-5 mb-6 border-l-4 border-[#00A3A8]">
-        <EditableText
-          contentKey={steps[currentStep].titleKey}
-          as="h4"
-          className="text-lg font-bold text-gray-900 mb-1"
-        />
-        <EditableText
-          contentKey={steps[currentStep].descKey}
-          as="p"
-          className="text-gray-700 text-sm"
-        />
+      <div className="bg-white rounded-xl p-6 mb-8 border-l-4 border-[#00A3A8] shadow-md">
+        <h4 className="text-xl font-bold text-gray-900 mb-2">{step.title}</h4>
+        <p className="text-gray-700">{step.desc}</p>
       </div>
 
       {/* Controls */}
-      <div className="flex items-center justify-center gap-3 mb-6">
+      <div className="flex items-center justify-center gap-4 mb-8">
         <button
           onClick={reset}
-          className="bg-gray-500 hover:bg-gray-600 text-white font-semibold py-2 px-5 rounded-lg shadow transition"
+          className="bg-gray-500 hover:bg-gray-600 text-white font-semibold py-3 px-6 rounded-lg shadow-lg transition"
         >
           Reset
         </button>
         <button
           onClick={prevStep}
           disabled={currentStep === 0}
-          className="bg-[#9B2B4C] hover:bg-[#7A2239] disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-2 px-5 rounded-lg shadow transition"
+          className="bg-[#9B2B4C] hover:bg-[#7A2239] disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-3 px-6 rounded-lg shadow-lg transition"
         >
           ← Précédent
         </button>
-        <div className="bg-white px-5 py-2 rounded-lg shadow border border-gray-200 font-semibold text-gray-800 text-sm">
-          {currentStep + 1} / {steps.length}
+        <div className="bg-white px-6 py-3 rounded-lg shadow-md border-2 border-gray-300 font-bold text-gray-800">
+          Étape {currentStep + 1} / {steps.length}
         </div>
         <button
           onClick={nextStep}
           disabled={currentStep === steps.length - 1}
-          className="bg-[#00A3A8] hover:bg-[#008A8E] disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-2 px-5 rounded-lg shadow transition"
+          className="bg-[#00A3A8] hover:bg-[#008A8E] disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-3 px-6 rounded-lg shadow-lg transition"
         >
           Suivant →
         </button>
       </div>
 
-      {/* Advantages summary */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-teal-50 border-l-4 border-[#00A3A8] p-4 rounded-lg">
-          <EditableText
-            contentKey="wsFlowDemo.advantage1Title"
-            as="p"
-            className="font-semibold text-gray-900 text-sm"
-          />
-          <EditableText
-            contentKey="wsFlowDemo.advantage1Desc"
-            as="p"
-            className="text-xs text-gray-600 mt-1"
-          />
-        </div>
-        <div className="bg-teal-50 border-l-4 border-[#00A3A8] p-4 rounded-lg">
-          <EditableText
-            contentKey="wsFlowDemo.advantage2Title"
-            as="p"
-            className="font-semibold text-gray-900 text-sm"
-          />
-          <EditableText
-            contentKey="wsFlowDemo.advantage2Desc"
-            as="p"
-            className="text-xs text-gray-600 mt-1"
-          />
-        </div>
-        <div className="bg-teal-50 border-l-4 border-[#00A3A8] p-4 rounded-lg">
-          <EditableText
-            contentKey="wsFlowDemo.advantage3Title"
-            as="p"
-            className="font-semibold text-gray-900 text-sm"
-          />
-          <EditableText
-            contentKey="wsFlowDemo.advantage3Desc"
-            as="p"
-            className="text-xs text-gray-600 mt-1"
-          />
+      {/* Key advantages */}
+      <div className="bg-teal-50 border-2 border-teal-200 rounded-xl p-6">
+        <h4 className="text-lg font-bold text-teal-900 mb-3">Avantages Principaux</h4>
+        <div className="space-y-2 text-teal-800">
+          <p>• <strong>Connexion Persistante :</strong> Un seul handshake, communication continue - pas de surcharge de reconnexion</p>
+          <p>• <strong>Bidirectionnel :</strong> Le client et le serveur peuvent envoyer des messages à tout moment</p>
+          <p>• <strong>Temps Réel :</strong> Le serveur peut pousser des mises à jour instantanément sans attendre les requêtes du client</p>
         </div>
       </div>
     </div>

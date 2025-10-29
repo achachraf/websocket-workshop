@@ -21,25 +21,33 @@ export default function ChatDemoComparison() {
   const [wsMessages, setWsMessages] = useState<Message[]>([]);
   const [httpActivity, setHttpActivity] = useState<NetworkActivity[]>([]);
   const [wsActivity, setWsActivity] = useState<NetworkActivity[]>([]);
-  const [isRunning, setIsRunning] = useState(false);
+  const [isHttpRunning, setIsHttpRunning] = useState(false);
+  const [isWsRunning, setIsWsRunning] = useState(false);
+  const [httpHasRun, setHttpHasRun] = useState(false);
+  const [wsHasRun, setWsHasRun] = useState(false);
+  const [showSummary, setShowSummary] = useState(false);
   const [httpPollingIndicator, setHttpPollingIndicator] = useState(false);
   const [wsConnected, setWsConnected] = useState(false);
   const httpActivityRef = useRef<HTMLDivElement>(null);
   const wsActivityRef = useRef<HTMLDivElement>(null);
+  const httpMessagesRef = useRef<HTMLDivElement>(null);
+  const wsMessagesRef = useRef<HTMLDivElement>(null);
+  const httpPollingIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
   const demoMessages = [
     { text: 'Salut! 👋', sender: 'Alice', delay: 2000 },
     { text: 'Hey! Comment vas-tu?', sender: 'Bob', delay: 4000 },
     { text: 'Très bien! Et toi?', sender: 'Alice', delay: 6000 },
     { text: 'Super! 😊', sender: 'Bob', delay: 8000 },
-    { text: 'Tu as vu le match hier?', sender: 'Alice', delay: 10000 },
+    { text: 'Tu as déjà utilisé Gazelle?', sender: 'Alice', delay: 10000 },
   ];
 
+  // HTTP Demo Effect
   useEffect(() => {
-    if (!isRunning) return;
+    if (!isHttpRunning) return;
 
     // HTTP Polling simulation - polls every 800ms
-    const httpPollingInterval = setInterval(() => {
+    httpPollingIntervalRef.current = setInterval(() => {
       setHttpPollingIndicator(true);
       setHttpActivity((prev) => [
         ...prev,
@@ -49,11 +57,7 @@ export default function ChatDemoComparison() {
       setTimeout(() => setHttpPollingIndicator(false), 300);
     }, 800);
 
-    // WebSocket connection established
-    setWsConnected(true);
-    setWsActivity([{ id: Date.now(), type: 'request', timestamp: Date.now() }]);
-
-    // Add messages at specific times
+    // Add messages at specific times for HTTP
     demoMessages.forEach((msg) => {
       setTimeout(() => {
         const newMsg = { ...msg, id: Date.now() };
@@ -70,6 +74,37 @@ export default function ChatDemoComparison() {
             { id: Date.now() + 1, type: 'response', timestamp: Date.now() },
           ]);
         }, 200);
+      }, msg.delay);
+    });
+
+    // Cleanup HTTP demo
+    setTimeout(() => {
+      setIsHttpRunning(false);
+      setHttpHasRun(true);
+      if (httpPollingIntervalRef.current) {
+        clearInterval(httpPollingIntervalRef.current);
+      }
+    }, 12000);
+
+    return () => {
+      if (httpPollingIntervalRef.current) {
+        clearInterval(httpPollingIntervalRef.current);
+      }
+    };
+  }, [isHttpRunning]);
+
+  // WebSocket Demo Effect
+  useEffect(() => {
+    if (!isWsRunning) return;
+
+    // WebSocket connection established
+    setWsConnected(true);
+    setWsActivity([{ id: Date.now(), type: 'request', timestamp: Date.now() }]);
+
+    // Add messages at specific times for WebSocket
+    demoMessages.forEach((msg) => {
+      setTimeout(() => {
+        const newMsg = { ...msg, id: Date.now() };
 
         // WebSocket: instant push
         setWsMessages((prev) => [...prev, newMsg]);
@@ -80,17 +115,15 @@ export default function ChatDemoComparison() {
       }, msg.delay);
     });
 
-    // Cleanup
+    // Cleanup WebSocket demo
     setTimeout(() => {
-      setIsRunning(false);
+      setIsWsRunning(false);
       setWsConnected(false);
-      clearInterval(httpPollingInterval);
+      setWsHasRun(true);
     }, 12000);
+  }, [isWsRunning]);
 
-    return () => clearInterval(httpPollingInterval);
-  }, [isRunning]);
-
-  // Auto scroll activity
+  // Auto scroll activity and messages
   useEffect(() => {
     if (httpActivityRef.current) {
       httpActivityRef.current.scrollTop = httpActivityRef.current.scrollHeight;
@@ -100,12 +133,43 @@ export default function ChatDemoComparison() {
     }
   }, [httpActivity, wsActivity]);
 
-  const startDemo = () => {
+  useEffect(() => {
+    if (httpMessagesRef.current) {
+      httpMessagesRef.current.scrollTop = httpMessagesRef.current.scrollHeight;
+    }
+  }, [httpMessages]);
+
+  useEffect(() => {
+    if (wsMessagesRef.current) {
+      wsMessagesRef.current.scrollTop = wsMessagesRef.current.scrollHeight;
+    }
+  }, [wsMessages]);
+
+  const startHttpDemo = () => {
+    setHttpMessages([]);
+    setHttpActivity([]);
+    setIsHttpRunning(true);
+  };
+
+  const startWsDemo = () => {
+    setWsMessages([]);
+    setWsActivity([]);
+    setIsWsRunning(true);
+  };
+
+  const resetAll = () => {
     setHttpMessages([]);
     setWsMessages([]);
     setHttpActivity([]);
     setWsActivity([]);
-    setIsRunning(true);
+    setHttpHasRun(false);
+    setWsHasRun(false);
+    setShowSummary(false);
+    setIsHttpRunning(false);
+    setIsWsRunning(false);
+    if (httpPollingIntervalRef.current) {
+      clearInterval(httpPollingIntervalRef.current);
+    }
   };
 
   const getActivityColor = (type: string) => {
@@ -167,7 +231,7 @@ export default function ChatDemoComparison() {
 
           <div className="p-4">
             {/* Chat messages */}
-            <div className="bg-white rounded-xl p-4 mb-4 h-48 overflow-y-auto shadow-inner">
+            <div ref={httpMessagesRef} className="bg-white rounded-xl p-4 mb-4 h-48 overflow-y-auto shadow-inner">
               {httpMessages.length === 0 ? (
                 <EditableText
                   contentKey="chatDemo.waitingMessages"
@@ -270,7 +334,7 @@ export default function ChatDemoComparison() {
 
           <div className="p-4">
             {/* Chat messages */}
-            <div className="bg-white rounded-xl p-4 mb-4 h-48 overflow-y-auto shadow-inner">
+            <div ref={wsMessagesRef} className="bg-white rounded-xl p-4 mb-4 h-48 overflow-y-auto shadow-inner">
               {wsMessages.length === 0 ? (
                 <p className="text-gray-400 text-center text-sm">En attente de messages...</p>
               ) : (
@@ -328,84 +392,100 @@ export default function ChatDemoComparison() {
         </div>
       </div>
 
-      <div className="flex justify-center mb-8">
+      <div className="flex justify-center gap-4 mb-8 flex-wrap">
         <button
-          onClick={startDemo}
-          disabled={isRunning}
-          className="bg-gradient-to-r from-purple-600 via-blue-600 to-green-600 hover:from-purple-700 hover:via-blue-700 hover:to-green-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-5 px-12 rounded-2xl text-xl shadow-2xl transform transition hover:scale-105"
+          onClick={startHttpDemo}
+          disabled={isHttpRunning}
+          className="bg-orange-600 hover:bg-orange-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold py-3 px-8 rounded-lg shadow-lg transition"
         >
-          {isRunning ? (
-            <EditableText
-              contentKey="chatDemo.runningButton"
-              as="span"
-              className="text-white font-bold text-xl"
-            />
-          ) : (
-            <EditableText
-              contentKey="chatDemo.startButton"
-              as="span"
-              className="text-white font-bold text-xl"
-            />
-          )}
+          {isHttpRunning ? '⏳ Démo en cours...' : '▶️ Démo HTTP Polling'}
         </button>
+
+        <button
+          onClick={startWsDemo}
+          disabled={isWsRunning}
+          className="bg-green-600 hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold py-3 px-8 rounded-lg shadow-lg transition"
+        >
+          {isWsRunning ? '⏳ Démo en cours...' : '▶️ Démo WebSocket'}
+        </button>
+
+        {httpHasRun && wsHasRun && !showSummary && (
+          <button
+            onClick={() => setShowSummary(true)}
+            className="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 px-8 rounded-lg shadow-lg transition animate-bounce"
+          >
+            📊 Voir le Résumé
+          </button>
+        )}
+
+        {(httpHasRun || wsHasRun) && (
+          <button
+            onClick={resetAll}
+            className="bg-gray-500 hover:bg-gray-600 text-white font-semibold py-3 px-8 rounded-lg shadow-lg transition"
+          >
+            🔄 Réinitialiser
+          </button>
+        )}
       </div>
 
-      {/* Comparison summary */}
-      <div className="bg-gradient-to-r from-purple-100 via-blue-100 to-green-100 rounded-2xl p-8 shadow-xl border-2 border-purple-200">
-        <h5 className="text-2xl font-bold text-gray-900 mb-6 text-center flex items-center justify-center gap-3">
-          <span className="text-3xl">📊</span>
-          <EditableText
-            contentKey="chatDemo.summaryTitle"
-            as="span"
-            className="text-2xl font-bold text-gray-900"
-          />
-        </h5>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white rounded-xl p-6 shadow-lg text-center transform hover:scale-105 transition">
-            <div className="text-5xl font-black text-orange-600 mb-2">
-              {httpActivity.length > 0 ? `${Math.round((httpActivity.length / Math.max(wsActivity.length, 1)) * 10) / 10}x` : '-'}
+      {/* Comparison summary - only shown after clicking "Voir le Résumé" */}
+      {showSummary && (
+        <div className="bg-gradient-to-r from-purple-100 via-blue-100 to-green-100 rounded-2xl p-8 shadow-xl border-2 border-purple-200 animate-fade-in">
+          <h5 className="text-2xl font-bold text-gray-900 mb-6 text-center flex items-center justify-center gap-3">
+            <span className="text-3xl">📊</span>
+            <EditableText
+              contentKey="chatDemo.summaryTitle"
+              as="span"
+              className="text-2xl font-bold text-gray-900"
+            />
+          </h5>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="bg-white rounded-xl p-6 shadow-lg text-center transform hover:scale-105 transition">
+              <div className="text-5xl font-black text-orange-600 mb-2">
+                {httpActivity.length > 0 ? `${Math.round((httpActivity.length / Math.max(wsActivity.length, 1)) * 10) / 10}x` : '-'}
+              </div>
+              <EditableText
+                contentKey="chatDemo.stat1Title"
+                as="p"
+                className="text-sm text-gray-700 font-semibold"
+              />
+              <EditableText
+                contentKey="chatDemo.stat1Desc"
+                as="p"
+                className="text-xs text-gray-500 mt-1"
+              />
             </div>
-            <EditableText
-              contentKey="chatDemo.stat1Title"
-              as="p"
-              className="text-sm text-gray-700 font-semibold"
-            />
-            <EditableText
-              contentKey="chatDemo.stat1Desc"
-              as="p"
-              className="text-xs text-gray-500 mt-1"
-            />
-          </div>
-          <div className="bg-white rounded-xl p-6 shadow-lg text-center transform hover:scale-105 transition">
-            <div className="text-5xl font-black text-red-600 mb-2">
-              {httpActivity.length > 0 ? `${Math.round((httpActivity.filter((a) => a.type === 'idle-poll').length / httpActivity.length) * 100)}%` : '-'}
+            <div className="bg-white rounded-xl p-6 shadow-lg text-center transform hover:scale-105 transition">
+              <div className="text-5xl font-black text-red-600 mb-2">
+                {httpActivity.length > 0 ? `${Math.round((httpActivity.filter((a) => a.type === 'idle-poll').length / httpActivity.length) * 100)}%` : '-'}
+              </div>
+              <EditableText
+                contentKey="chatDemo.stat2Title"
+                as="p"
+                className="text-sm text-gray-700 font-semibold"
+              />
+              <EditableText
+                contentKey="chatDemo.stat2Desc"
+                as="p"
+                className="text-xs text-gray-500 mt-1"
+              />
             </div>
-            <EditableText
-              contentKey="chatDemo.stat2Title"
-              as="p"
-              className="text-sm text-gray-700 font-semibold"
-            />
-            <EditableText
-              contentKey="chatDemo.stat2Desc"
-              as="p"
-              className="text-xs text-gray-500 mt-1"
-            />
-          </div>
-          <div className="bg-white rounded-xl p-6 shadow-lg text-center transform hover:scale-105 transition">
-            <div className="text-5xl font-black text-green-600 mb-2">100%</div>
-            <EditableText
-              contentKey="chatDemo.stat3Title"
-              as="p"
-              className="text-sm text-gray-700 font-semibold"
-            />
-            <EditableText
-              contentKey="chatDemo.stat3Desc"
-              as="p"
-              className="text-xs text-gray-500 mt-1"
-            />
+            <div className="bg-white rounded-xl p-6 shadow-lg text-center transform hover:scale-105 transition">
+              <div className="text-5xl font-black text-green-600 mb-2">100%</div>
+              <EditableText
+                contentKey="chatDemo.stat3Title"
+                as="p"
+                className="text-sm text-gray-700 font-semibold"
+              />
+              <EditableText
+                contentKey="chatDemo.stat3Desc"
+                as="p"
+                className="text-xs text-gray-500 mt-1"
+              />
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

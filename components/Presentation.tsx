@@ -2,6 +2,7 @@
 
 import { usePresentation } from '@/hooks/usePresentation';
 import PresentationNavigation from './PresentationNavigation';
+import Footer from './Footer';
 import IntroSlide from './slides/IntroSlide';
 import MotivationSlide from './slides/MotivationSlide';
 import HttpBasicsSlide from './slides/HttpBasicsSlide';
@@ -62,8 +63,8 @@ export default function Presentation() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="container mx-auto px-8 py-16 min-h-screen flex items-center justify-center">
+    <div className="min-h-screen bg-gray-50 flex flex-col">
+      <div className="container mx-auto px-8 py-16 flex-1 flex items-center justify-center">
         <div className="w-full">
           {renderSlide()}
         </div>
@@ -77,6 +78,8 @@ export default function Presentation() {
         isFirstSlide={isFirstSlide}
         isLastSlide={isLastSlide}
       />
+      
+      <Footer />
     </div>
   );
 }
