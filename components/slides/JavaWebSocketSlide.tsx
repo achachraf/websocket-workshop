@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import EditableText from '../EditableText';
+import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
+import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
 
 export default function JavaWebSocketSlide() {
   const [activeTab, setActiveTab] = useState<'server' | 'client' | 'config'>('server');
@@ -84,27 +86,28 @@ Session session = container.connectToServer(
     URI.create(uri)
 );`;
 
-  const configCode = `// pom.xml - Dépendances Maven
+  const configCode = `// pom.xml - Dépendances Quarkus
 <dependency>
-    <groupId>javax.websocket</groupId>
-    <artifactId>javax.websocket-api</artifactId>
-    <version>1.1</version>
-    <scope>provided</scope>
+    <groupId>io.quarkus</groupId>
+    <artifactId>quarkus-websockets</artifactId>
 </dependency>
 
-// Configuration Spring Boot (optionnel)
-@Configuration
-@EnableWebSocket
-public class WebSocketConfig {
+<!-- L'API Jakarta WebSocket est incluse automatiquement -->
+<!-- Quarkus utilise Jakarta WebSocket 2.0+ (anciennement javax.websocket) -->
 
-    @Bean
-    public ServerEndpointExporter serverEndpointExporter() {
-        return new ServerEndpointExporter();
-    }
-}
+// application.properties (optionnel)
+# Configuration WebSocket
+quarkus.websocket.max-frame-size=65536
+quarkus.websocket.dispatch-to-worker=true
 
-// web.xml (pour serveur JEE classique - pas nécessaire avec @ServerEndpoint)
-// Les endpoints annotés sont auto-découverts par le conteneur`;
+# Configuration du serveur
+quarkus.http.port=8080
+
+// Notes sur Quarkus:
+// - Les endpoints @ServerEndpoint sont auto-découverts
+// - Support natif de WebSocket via Jakarta EE
+// - Aucune configuration supplémentaire requise
+// - Compatible avec GraalVM native compilation`;
 
   const tabs = [
     { id: 'server' as const, labelKey: 'javaWs.tabServer', icon: '🖥️' },
@@ -161,13 +164,21 @@ public class WebSocketConfig {
             {activeTab === 'config' && 'Configuration'}
           </span>
         </div>
-        <pre className="p-6 overflow-x-auto text-sm">
-          <code className="text-gray-100 font-mono leading-relaxed">
-            {activeTab === 'server' && serverCode}
-            {activeTab === 'client' && clientCode}
-            {activeTab === 'config' && configCode}
-          </code>
-        </pre>
+        <div className="overflow-x-auto">
+          <SyntaxHighlighter
+            language="java"
+            style={vscDarkPlus}
+            customStyle={{
+              margin: 0,
+              padding: '1.5rem',
+              fontSize: '0.875rem',
+              lineHeight: '1.5',
+            }}
+            showLineNumbers={true}
+          >
+            {activeTab === 'server' ? serverCode : activeTab === 'client' ? clientCode : configCode}
+          </SyntaxHighlighter>
+        </div>
       </div>
 
       {/* Key points */}

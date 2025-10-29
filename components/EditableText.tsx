@@ -24,13 +24,13 @@ export default function EditableText({
   const inputRef = useRef<HTMLInputElement | HTMLTextAreaElement>(null);
 
   // Get nested value from content using dot notation
-  const getValue = () => {
+  const getValue = (): string => {
     const keys = contentKey.split('.');
-    let value = content;
+    let value: any = content;
     for (const key of keys) {
       value = value?.[key];
     }
-    return value || '';
+    return typeof value === 'string' ? value : '';
   };
 
   const value = getValue();

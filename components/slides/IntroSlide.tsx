@@ -1,4 +1,5 @@
 import EditableText from '../EditableText';
+import Image from 'next/image';
 
 export default function IntroSlide() {
   return (
@@ -24,7 +25,15 @@ export default function IntroSlide() {
 
       <div className="flex gap-4 items-center mt-8">
         <div className="w-32 h-1 bg-gradient-to-r from-purple-500 to-transparent rounded-full"></div>
-        <div className="text-6xl animate-bounce">⚡</div>
+        <div className="animate-bounce">
+          <Image
+            src="/gazelle.png"
+            alt="Gazelle"
+            width={96}
+            height={96}
+            className="object-contain"
+          />
+        </div>
         <div className="w-32 h-1 bg-gradient-to-l from-blue-500 to-transparent rounded-full"></div>
       </div>
 

@@ -12,6 +12,9 @@ import WebSocketFlowDemo from './slides/WebSocketFlowDemo';
 import ComparisonTableSlide from './slides/ComparisonTableSlide';
 import PollingExplanationSlide from './slides/PollingExplanationSlide';
 import ChatDemoComparison from './slides/ChatDemoComparison';
+import WebSocketTechnicalSlide from './slides/WebSocketTechnicalSlide';
+import WebSocketSecureSlide from './slides/WebSocketSecureSlide';
+import WebSocketAdvancedSlide from './slides/WebSocketAdvancedSlide';
 import UseCasesSlide from './slides/UseCasesSlide';
 import WhenToUseSlide from './slides/WhenToUseSlide';
 import JavaWebSocketSlide from './slides/JavaWebSocketSlide';
@@ -49,6 +52,12 @@ export default function Presentation() {
       case 'chat-demo-http':
       case 'chat-demo-websocket':
         return <ChatDemoComparison />;
+      case 'websocket-technical':
+        return <WebSocketTechnicalSlide />;
+      case 'websocket-secure':
+        return <WebSocketSecureSlide />;
+      case 'websocket-advanced':
+        return <WebSocketAdvancedSlide />;
       case 'use-cases':
         return <UseCasesSlide />;
       case 'when-to-use':

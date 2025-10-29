@@ -60,7 +60,12 @@ export default function ChatDemoComparison() {
     // Add messages at specific times for HTTP
     demoMessages.forEach((msg) => {
       setTimeout(() => {
-        const newMsg = { ...msg, id: Date.now() };
+        const newMsg: Message = {
+          id: Date.now(),
+          text: msg.text,
+          sender: msg.sender,
+          timestamp: Date.now()
+        };
 
         // HTTP: needs request/response for each message
         setHttpActivity((prev) => [
@@ -104,7 +109,12 @@ export default function ChatDemoComparison() {
     // Add messages at specific times for WebSocket
     demoMessages.forEach((msg) => {
       setTimeout(() => {
-        const newMsg = { ...msg, id: Date.now() };
+        const newMsg: Message = {
+          id: Date.now(),
+          text: msg.text,
+          sender: msg.sender,
+          timestamp: Date.now()
+        };
 
         // WebSocket: instant push
         setWsMessages((prev) => [...prev, newMsg]);

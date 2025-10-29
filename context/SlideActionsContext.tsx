@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useState, useCallback, ReactNode } from 'react';
+import { createContext, useContext, useState, useCallback, ReactNode, useEffect, useRef } from 'react';
 
 interface SlideActionsContextType {
   currentActionIndex: number;
@@ -18,10 +18,18 @@ const SlideActionsContext = createContext<SlideActionsContextType | undefined>(u
 export function SlideActionsProvider({ children }: { children: ReactNode }) {
   const [currentActionIndex, setCurrentActionIndex] = useState(0);
   const [totalActions, setTotalActionsState] = useState(0);
+  const prevTotalActionsRef = useRef(0);
+
+  // Reset action index when totalActions changes
+  useEffect(() => {
+    if (totalActions !== prevTotalActionsRef.current) {
+      setCurrentActionIndex(0);
+      prevTotalActionsRef.current = totalActions;
+    }
+  }, [totalActions]);
 
   const setTotalActions = useCallback((count: number) => {
     setTotalActionsState(count);
-    setCurrentActionIndex(0);
   }, []);
 
   const resetActions = useCallback(() => {
