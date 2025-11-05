@@ -44,6 +44,7 @@ export default function WebSocketFlowDemo() {
       showResponse: true,
       isConnected: true,
       responseLabel: 'Réponse 1',
+      serverProcessing: true,
     },
     {
       title: 'Push Serveur',
@@ -184,6 +185,18 @@ export default function WebSocketFlowDemo() {
               </svg>
             </div>
             <p className="mt-3 text-lg font-bold text-gray-800 text-center">Serveur</p>
+            {step.serverProcessing && (
+              <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 z-30">
+                <div className="flex items-center gap-2 bg-yellow-500 text-white px-4 py-2 rounded-lg shadow-lg animate-pulse">
+                  <div className="flex gap-1">
+                    <div className="w-2 h-2 bg-white rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
+                    <div className="w-2 h-2 bg-white rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
+                    <div className="w-2 h-2 bg-white rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
+                  </div>
+                  <span className="font-bold text-sm">Traitement...</span>
+                </div>
+              </div>
+            )}
           </div>
 
         </div>
@@ -222,13 +235,186 @@ export default function WebSocketFlowDemo() {
         </button>
       </div>
 
-      {/* Key advantages */}
-      <div className="bg-teal-50 border-2 border-teal-200 rounded-xl p-6">
-        <h4 className="text-lg font-bold text-teal-900 mb-3">Avantages Principaux</h4>
-        <div className="space-y-2 text-teal-800">
-          <p>• <strong>Connexion Persistante :</strong> Un seul handshake, communication continue - pas de surcharge de reconnexion</p>
-          <p>• <strong>Bidirectionnel :</strong> Le client et le serveur peuvent envoyer des messages à tout moment</p>
-          <p>• <strong>Temps Réel :</strong> Le serveur peut pousser des mises à jour instantanément sans attendre les requêtes du client</p>
+      {/* Client/Server Notice */}
+      <div className="bg-blue-50 rounded-lg p-4 border-l-4 border-blue-500 mb-6">
+        <EditableText
+          contentKey="websocketBasics.clientServerNotice"
+          as="p"
+          className="text-sm text-blue-900 font-medium"
+        />
+      </div>
+
+      {/* Workflow steps */}
+      <div className="bg-white border-2 border-gray-200 rounded-xl p-6">
+        <h4 className="text-lg font-bold text-gray-900 mb-4">🔄 Flux de Communication WebSocket</h4>
+        <div className="space-y-3">
+          <div className="flex items-center gap-3">
+            <div className="flex-shrink-0 w-8 h-8 bg-[#00A3A8] text-white rounded-full flex items-center justify-center font-bold text-sm">
+              1
+            </div>
+            <div>
+              <EditableText
+                contentKey="wsFlowDemo.step1Title"
+                as="p"
+                className="font-semibold text-gray-900"
+              />
+              <EditableText
+                contentKey="wsFlowDemo.step1Desc"
+                as="p"
+                className="text-sm text-gray-600"
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div className="flex-shrink-0 w-8 h-8 bg-[#00A3A8] text-white rounded-full flex items-center justify-center font-bold text-sm">
+              2
+            </div>
+            <div>
+              <EditableText
+                contentKey="wsFlowDemo.step2Title"
+                as="p"
+                className="font-semibold text-gray-900"
+              />
+              <EditableText
+                contentKey="wsFlowDemo.step2Desc"
+                as="p"
+                className="text-sm text-gray-600"
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div className="flex-shrink-0 w-8 h-8 bg-[#00A3A8] text-white rounded-full flex items-center justify-center font-bold text-sm">
+              3
+            </div>
+            <div>
+              <EditableText
+                contentKey="wsFlowDemo.step3Title"
+                as="p"
+                className="font-semibold text-gray-900"
+              />
+              <EditableText
+                contentKey="wsFlowDemo.step3Desc"
+                as="p"
+                className="text-sm text-gray-600"
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div className="flex-shrink-0 w-8 h-8 bg-[#00A3A8] text-white rounded-full flex items-center justify-center font-bold text-sm">
+              4
+            </div>
+            <div>
+              <EditableText
+                contentKey="wsFlowDemo.step4Title"
+                as="p"
+                className="font-semibold text-gray-900"
+              />
+              <EditableText
+                contentKey="wsFlowDemo.step4Desc"
+                as="p"
+                className="text-sm text-gray-600"
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div className="flex-shrink-0 w-8 h-8 bg-[#00A3A8] text-white rounded-full flex items-center justify-center font-bold text-sm">
+              5
+            </div>
+            <div>
+              <EditableText
+                contentKey="wsFlowDemo.step5Title"
+                as="p"
+                className="font-semibold text-gray-900"
+              />
+              <EditableText
+                contentKey="wsFlowDemo.step5Desc"
+                as="p"
+                className="text-sm text-gray-600"
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div className="flex-shrink-0 w-8 h-8 bg-[#00A3A8] text-white rounded-full flex items-center justify-center font-bold text-sm">
+              6
+            </div>
+            <div>
+              <EditableText
+                contentKey="wsFlowDemo.step6Title"
+                as="p"
+                className="font-semibold text-gray-900"
+              />
+              <EditableText
+                contentKey="wsFlowDemo.step6Desc"
+                as="p"
+                className="text-sm text-gray-600"
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div className="flex-shrink-0 w-8 h-8 bg-[#00A3A8] text-white rounded-full flex items-center justify-center font-bold text-sm">
+              7
+            </div>
+            <div>
+              <EditableText
+                contentKey="wsFlowDemo.step7Title"
+                as="p"
+                className="font-semibold text-gray-900"
+              />
+              <EditableText
+                contentKey="wsFlowDemo.step7Desc"
+                as="p"
+                className="text-sm text-gray-600"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-6 pt-4 border-t border-gray-200">
+          <h5 className="text-sm font-bold text-teal-900 mb-3">✅ Avantages principaux</h5>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+            <div className="bg-teal-50 rounded-lg p-3 border-l-2 border-teal-400">
+              <EditableText
+                contentKey="wsFlowDemo.advantage1Title"
+                as="p"
+                className="font-semibold text-teal-900"
+              />
+              <EditableText
+                contentKey="wsFlowDemo.advantage1Desc"
+                as="p"
+                className="text-xs text-teal-700 mt-1"
+              />
+            </div>
+            <div className="bg-teal-50 rounded-lg p-3 border-l-2 border-teal-400">
+              <EditableText
+                contentKey="wsFlowDemo.advantage2Title"
+                as="p"
+                className="font-semibold text-teal-900"
+              />
+              <EditableText
+                contentKey="wsFlowDemo.advantage2Desc"
+                as="p"
+                className="text-xs text-teal-700 mt-1"
+              />
+            </div>
+            <div className="bg-teal-50 rounded-lg p-3 border-l-2 border-teal-400">
+              <EditableText
+                contentKey="wsFlowDemo.advantage3Title"
+                as="p"
+                className="font-semibold text-teal-900"
+              />
+              <EditableText
+                contentKey="wsFlowDemo.advantage3Desc"
+                as="p"
+                className="text-xs text-teal-700 mt-1"
+              />
+            </div>
+          </div>
         </div>
       </div>
     </div>

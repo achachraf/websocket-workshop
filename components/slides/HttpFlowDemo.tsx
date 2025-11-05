@@ -28,6 +28,7 @@ export default function HttpFlowDemo() {
       showRequest: false,
       showResponse: false,
       showConnection: true,
+      serverProcessing: true,
     },
     {
       title: 'Le Serveur Envoie la Réponse',
@@ -136,6 +137,18 @@ export default function HttpFlowDemo() {
               </svg>
             </div>
             <p className="mt-3 text-lg font-bold text-gray-800 text-center">Serveur</p>
+            {step.serverProcessing && (
+              <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 z-30">
+                <div className="flex items-center gap-2 bg-yellow-500 text-white px-4 py-2 rounded-lg shadow-lg animate-pulse">
+                  <div className="flex gap-1">
+                    <div className="w-2 h-2 bg-white rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
+                    <div className="w-2 h-2 bg-white rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
+                    <div className="w-2 h-2 bg-white rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
+                  </div>
+                  <span className="font-bold text-sm">Traitement...</span>
+                </div>
+              </div>
+            )}
           </div>
 
         </div>
@@ -174,13 +187,177 @@ export default function HttpFlowDemo() {
         </button>
       </div>
 
-      {/* Key limitation */}
-      <div className="bg-red-50 border-2 border-red-200 rounded-xl p-6">
-        <h4 className="text-lg font-bold text-red-900 mb-3">Limitations Principales</h4>
-        <div className="space-y-2 text-red-800">
-          <p>• <strong>Cycle Requête-Réponse :</strong> Chaque interaction nécessite l'ouverture et la fermeture d'une connexion</p>
-          <p>• <strong>Pas de Push Serveur :</strong> Le serveur ne peut pas envoyer de données sans requête du client</p>
-          <p>• <strong>Surcharge :</strong> Établissement/fermeture de connexion pour chaque requête</p>
+      {/* Workflow steps */}
+      <div className="bg-white border-2 border-gray-200 rounded-xl p-6">
+        <h4 className="text-lg font-bold text-gray-900 mb-4">🔄 Flux de Communication HTTP</h4>
+        <div className="space-y-3">
+          <div className="flex items-center gap-3">
+            <div className="flex-shrink-0 w-8 h-8 bg-[#9B2B4C] text-white rounded-full flex items-center justify-center font-bold text-sm">
+              1
+            </div>
+            <div>
+              <EditableText
+                contentKey="httpFlowDemo.step1Title"
+                as="p"
+                className="font-semibold text-gray-900"
+              />
+              <EditableText
+                contentKey="httpFlowDemo.step1Desc"
+                as="p"
+                className="text-sm text-gray-600"
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div className="flex-shrink-0 w-8 h-8 bg-[#9B2B4C] text-white rounded-full flex items-center justify-center font-bold text-sm">
+              2
+            </div>
+            <div>
+              <EditableText
+                contentKey="httpFlowDemo.step2Title"
+                as="p"
+                className="font-semibold text-gray-900"
+              />
+              <EditableText
+                contentKey="httpFlowDemo.step2Desc"
+                as="p"
+                className="text-sm text-gray-600"
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div className="flex-shrink-0 w-8 h-8 bg-[#9B2B4C] text-white rounded-full flex items-center justify-center font-bold text-sm">
+              3
+            </div>
+            <div>
+              <EditableText
+                contentKey="httpFlowDemo.step3Title"
+                as="p"
+                className="font-semibold text-gray-900"
+              />
+              <EditableText
+                contentKey="httpFlowDemo.step3Desc"
+                as="p"
+                className="text-sm text-gray-600"
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div className="flex-shrink-0 w-8 h-8 bg-[#9B2B4C] text-white rounded-full flex items-center justify-center font-bold text-sm">
+              4
+            </div>
+            <div>
+              <EditableText
+                contentKey="httpFlowDemo.step4Title"
+                as="p"
+                className="font-semibold text-gray-900"
+              />
+              <EditableText
+                contentKey="httpFlowDemo.step4Desc"
+                as="p"
+                className="text-sm text-gray-600"
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div className="flex-shrink-0 w-8 h-8 bg-[#9B2B4C] text-white rounded-full flex items-center justify-center font-bold text-sm">
+              5
+            </div>
+            <div>
+              <EditableText
+                contentKey="httpFlowDemo.step5Title"
+                as="p"
+                className="font-semibold text-gray-900"
+              />
+              <EditableText
+                contentKey="httpFlowDemo.step5Desc"
+                as="p"
+                className="text-sm text-gray-600"
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div className="flex-shrink-0 w-8 h-8 bg-[#9B2B4C] text-white rounded-full flex items-center justify-center font-bold text-sm">
+              6
+            </div>
+            <div>
+              <EditableText
+                contentKey="httpFlowDemo.step6Title"
+                as="p"
+                className="font-semibold text-gray-900"
+              />
+              <EditableText
+                contentKey="httpFlowDemo.step6Desc"
+                as="p"
+                className="text-sm text-gray-600"
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div className="flex-shrink-0 w-8 h-8 bg-[#9B2B4C] text-white rounded-full flex items-center justify-center font-bold text-sm">
+              7
+            </div>
+            <div>
+              <EditableText
+                contentKey="httpFlowDemo.step7Title"
+                as="p"
+                className="font-semibold text-gray-900"
+              />
+              <EditableText
+                contentKey="httpFlowDemo.step7Desc"
+                as="p"
+                className="text-sm text-gray-600"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-6 pt-4 border-t border-gray-200">
+          <h5 className="text-sm font-bold text-red-900 mb-3">❌ Problèmes principaux</h5>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+            <div className="bg-red-50 rounded-lg p-3 border-l-2 border-red-400">
+              <EditableText
+                contentKey="httpFlowDemo.problem1Title"
+                as="p"
+                className="font-semibold text-red-900"
+              />
+              <EditableText
+                contentKey="httpFlowDemo.problem1Desc"
+                as="p"
+                className="text-xs text-red-700 mt-1"
+              />
+            </div>
+            <div className="bg-red-50 rounded-lg p-3 border-l-2 border-red-400">
+              <EditableText
+                contentKey="httpFlowDemo.problem2Title"
+                as="p"
+                className="font-semibold text-red-900"
+              />
+              <EditableText
+                contentKey="httpFlowDemo.problem2Desc"
+                as="p"
+                className="text-xs text-red-700 mt-1"
+              />
+            </div>
+            <div className="bg-red-50 rounded-lg p-3 border-l-2 border-red-400">
+              <EditableText
+                contentKey="httpFlowDemo.problem3Title"
+                as="p"
+                className="font-semibold text-red-900"
+              />
+              <EditableText
+                contentKey="httpFlowDemo.problem3Desc"
+                as="p"
+                className="text-xs text-red-700 mt-1"
+              />
+            </div>
+          </div>
         </div>
       </div>
     </div>

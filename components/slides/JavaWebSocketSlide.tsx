@@ -87,13 +87,21 @@ Session session = container.connectToServer(
 );`;
 
   const configCode = `// pom.xml - Dépendances Quarkus
+<!-- Recommandé: WebSocket Jakarta EE (standard JEE) -->
 <dependency>
     <groupId>io.quarkus</groupId>
     <artifactId>quarkus-websockets</artifactId>
 </dependency>
 
-<!-- L'API Jakarta WebSocket est incluse automatiquement -->
-<!-- Quarkus utilise Jakarta WebSocket 2.0+ (anciennement javax.websocket) -->
+<!-- ⚠️ Alternative: quarkus-websockets-next -->
+<dependency>
+    <groupId>io.quarkus</groupId>
+    <artifactId>quarkus-websockets-next</artifactId>
+</dependency>
+
+<!-- ATTENTION: Choisir UNE des deux options ci-dessus -->
+<!-- quarkus-websockets suit le standard Jakarta WebSocket (JEE) -->
+<!-- quarkus-websockets-next est propriétaire Quarkus, ne suit pas JEE -->
 
 // application.properties (optionnel)
 # Configuration WebSocket
@@ -151,7 +159,7 @@ quarkus.http.port=8080
       </div>
 
       {/* Code display */}
-      <div className="bg-gray-900 rounded-lg shadow-xl overflow-hidden mb-6">
+      <div className="bg-gray-800 rounded-lg shadow-xl overflow-hidden mb-6">
         <div className="bg-gray-800 px-4 py-2 flex items-center justify-between border-b border-gray-700">
           <div className="flex gap-2">
             <div className="w-3 h-3 rounded-full bg-red-500"></div>

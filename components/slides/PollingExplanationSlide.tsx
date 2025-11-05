@@ -78,6 +78,15 @@ export default function PollingExplanationSlide() {
               <strong>✅ Avantage :</strong> Permet de simuler une communication "temps réel" avec HTTP classique
             </p>
           </div>
+
+          <div className="bg-yellow-50 rounded-lg p-4 border-l-4 border-yellow-400 mt-4">
+            <EditableText
+              contentKey="polling.pollingJoke"
+              as="p"
+              className="text-sm text-yellow-900 italic"
+              multiline
+            />
+          </div>
         </div>
       </RevealablePanel>
 

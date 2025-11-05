@@ -91,7 +91,7 @@ export default function EditableText({
           : ''
       }`}
     >
-      {value || placeholder}
+      {value || (isEditMode ? placeholder : '')}
       {isEditMode && (
         <span className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity bg-yellow-500 text-white text-xs px-2 py-1 rounded-full shadow-lg">
           ✏️ Cliquez pour éditer

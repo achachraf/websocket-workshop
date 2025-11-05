@@ -46,7 +46,7 @@ export default function WebSocketTechnicalSlide() {
             <h4 className="font-bold text-gray-900 mb-3 flex items-center gap-2">
               <span className="text-blue-500">→</span> Requête Client
             </h4>
-            <div className="bg-gray-900 rounded p-4 text-xs font-mono text-gray-100 overflow-x-auto">
+            <div className="bg-gray-800 rounded p-4 text-xs font-mono text-gray-100 overflow-x-auto">
               <div className="text-green-400">GET /chat HTTP/1.1</div>
               <div className="text-yellow-300">Host: example.com</div>
               <div className="text-purple-400">Upgrade: websocket</div>
@@ -66,7 +66,7 @@ export default function WebSocketTechnicalSlide() {
             <h4 className="font-bold text-gray-900 mb-3 flex items-center gap-2">
               <span className="text-green-500">←</span> Réponse Serveur
             </h4>
-            <div className="bg-gray-900 rounded p-4 text-xs font-mono text-gray-100 overflow-x-auto">
+            <div className="bg-gray-800 rounded p-4 text-xs font-mono text-gray-100 overflow-x-auto">
               <div className="text-green-400">HTTP/1.1 101 Switching Protocols</div>
               <div className="text-purple-400">Upgrade: websocket</div>
               <div className="text-purple-400">Connection: Upgrade</div>
@@ -121,6 +121,9 @@ export default function WebSocketTechnicalSlide() {
                 <strong className="text-purple-600">FIN:</strong> Dernier fragment ? (1 bit)
               </p>
               <p className="text-gray-700">
+                <strong className="text-purple-600">RSV:</strong> Bits réservés pour extensions (3 bits)
+              </p>
+              <p className="text-gray-700">
                 <strong className="text-blue-600">OPCODE:</strong> Type de frame (4 bits)
               </p>
               <p className="text-gray-700">
@@ -140,7 +143,7 @@ export default function WebSocketTechnicalSlide() {
 
         <div className="bg-teal-50 rounded-lg p-4 border border-teal-300">
           <p className="text-teal-900 text-sm">
-            <strong>⚡ Efficacité :</strong> Header d'une frame = seulement 2 à 6 octets (vs 400+ octets pour HTTP) !
+            <strong>⚡ Efficacité :</strong> Header d'une frame = minimum 2 octets, jusqu'à 14 octets pour les très gros payloads (vs 400+ octets pour HTTP) !
           </p>
         </div>
       </RevealablePanel>
@@ -292,7 +295,7 @@ export default function WebSocketTechnicalSlide() {
             <div className="bg-white rounded-lg p-4 border-l-4 border-teal-500">
               <h4 className="font-bold text-gray-900 mb-2">⚡ Ultra-Rapide</h4>
               <p className="text-sm text-gray-600">
-                Headers de 2-6 octets seulement, latence minimale (1-5ms)
+                Headers de 2-14 octets selon taille, latence minimale (1-5ms)
               </p>
             </div>
             <div className="bg-white rounded-lg p-4 border-l-4 border-teal-500">
