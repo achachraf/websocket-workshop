@@ -13,6 +13,8 @@ import ComparisonTableSlide from './slides/ComparisonTableSlide';
 import PollingExplanationSlide from './slides/PollingExplanationSlide';
 import ChatDemoComparison from './slides/ChatDemoComparison';
 import WebSocketTechnicalSlide from './slides/WebSocketTechnicalSlide';
+import WebSocketAuthSlide from './slides/WebSocketAuthSlide';
+import WebSocketTLSSlide from './slides/WebSocketTLSSlide';
 import WebSocketSecureSlide from './slides/WebSocketSecureSlide';
 import WebSocketAdvancedSlide from './slides/WebSocketAdvancedSlide';
 import UseCasesSlide from './slides/UseCasesSlide';
@@ -58,6 +60,10 @@ export default function Presentation() {
         return <WebSocketSecureSlide />;
       case 'websocket-advanced':
         return <WebSocketAdvancedSlide />;
+      case 'websocket-auth':
+        return <WebSocketAuthSlide />;
+      case 'websocket-tls':
+        return <WebSocketTLSSlide />;
       case 'use-cases':
         return <UseCasesSlide />;
       case 'when-to-use':

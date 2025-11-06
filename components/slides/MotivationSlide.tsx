@@ -66,7 +66,7 @@ export default function MotivationSlide() {
       {
         icon: '🚀',
         title: 'Communication instantanée',
-        description: 'Envoi et réception en temps réel',
+        description: 'Le serveur pousse les données dès qu\'elles sont disponibles',
         color: 'from-green-500 to-emerald-500',
         index: 1,
       },

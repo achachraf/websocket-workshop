@@ -26,6 +26,8 @@ export type SlideType =
   | 'websocket-technical'
   | 'websocket-secure'
   | 'websocket-advanced'
+  | 'websocket-auth'
+  | 'websocket-tls'
   | 'use-cases'
   | 'when-to-use'
   | 'java-implementation'
