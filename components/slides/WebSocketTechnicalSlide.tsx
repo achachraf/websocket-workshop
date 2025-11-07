@@ -46,13 +46,13 @@ export default function WebSocketTechnicalSlide() {
             <h4 className="font-bold text-gray-900 mb-3 flex items-center gap-2">
               <span className="text-blue-500">→</span> Requête Client
             </h4>
-            <div className="bg-gray-800 rounded p-4 text-xs font-mono text-gray-100 overflow-x-auto">
-              <div className="text-green-400">GET /chat HTTP/1.1</div>
-              <div className="text-yellow-300">Host: example.com</div>
-              <div className="text-purple-400">Upgrade: websocket</div>
-              <div className="text-purple-400">Connection: Upgrade</div>
-              <div className="text-cyan-400">Sec-WebSocket-Key: x3JJHMbDL1...</div>
-              <div className="text-cyan-400">Sec-WebSocket-Version: 13</div>
+            <div className="bg-gray-100 rounded p-4 text-xs font-mono text-gray-900 overflow-x-auto border border-gray-300">
+              <div className="text-green-600 font-semibold">GET /chat HTTP/1.1</div>
+              <div className="text-yellow-700 font-semibold">Host: example.com</div>
+              <div className="text-purple-600 font-semibold">Upgrade: websocket</div>
+              <div className="text-purple-600 font-semibold">Connection: Upgrade</div>
+              <div className="text-cyan-700 font-semibold">Sec-WebSocket-Key: x3JJHMbDL1...</div>
+              <div className="text-cyan-700 font-semibold">Sec-WebSocket-Version: 13</div>
             </div>
             <div className="mt-3 space-y-2 text-sm text-gray-600">
               <p>• <strong>Upgrade:</strong> Demande de passer à WebSocket</p>
@@ -66,11 +66,11 @@ export default function WebSocketTechnicalSlide() {
             <h4 className="font-bold text-gray-900 mb-3 flex items-center gap-2">
               <span className="text-green-500">←</span> Réponse Serveur
             </h4>
-            <div className="bg-gray-800 rounded p-4 text-xs font-mono text-gray-100 overflow-x-auto">
-              <div className="text-green-400">HTTP/1.1 101 Switching Protocols</div>
-              <div className="text-purple-400">Upgrade: websocket</div>
-              <div className="text-purple-400">Connection: Upgrade</div>
-              <div className="text-cyan-400">Sec-WebSocket-Accept: HSmrc0s...</div>
+            <div className="bg-gray-100 rounded p-4 text-xs font-mono text-gray-900 overflow-x-auto border border-gray-300">
+              <div className="text-green-600 font-semibold">HTTP/1.1 101 Switching Protocols</div>
+              <div className="text-purple-600 font-semibold">Upgrade: websocket</div>
+              <div className="text-purple-600 font-semibold">Connection: Upgrade</div>
+              <div className="text-cyan-700 font-semibold">Sec-WebSocket-Accept: HSmrc0s...</div>
             </div>
             <div className="mt-3 space-y-2 text-sm text-gray-600">
               <p>• <strong>101:</strong> Code HTTP = protocole changé ✓</p>

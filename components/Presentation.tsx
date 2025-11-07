@@ -17,6 +17,7 @@ import WebSocketAuthSlide from './slides/WebSocketAuthSlide';
 import WebSocketTLSSlide from './slides/WebSocketTLSSlide';
 import WebSocketSecureSlide from './slides/WebSocketSecureSlide';
 import WebSocketAdvancedSlide from './slides/WebSocketAdvancedSlide';
+import PingPongSlide from './slides/PingPongSlide';
 import UseCasesSlide from './slides/UseCasesSlide';
 import WhenToUseSlide from './slides/WhenToUseSlide';
 import JavaWebSocketSlide from './slides/JavaWebSocketSlide';
@@ -62,6 +63,8 @@ export default function Presentation() {
         return <WebSocketAdvancedSlide />;
       case 'websocket-auth':
         return <WebSocketAuthSlide />;
+      case 'websocket-pingpong':
+        return <PingPongSlide />;
       case 'websocket-tls':
         return <WebSocketTLSSlide />;
       case 'use-cases':

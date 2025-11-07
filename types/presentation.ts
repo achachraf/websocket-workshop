@@ -27,6 +27,7 @@ export type SlideType =
   | 'websocket-secure'
   | 'websocket-advanced'
   | 'websocket-auth'
+  | 'websocket-pingpong'
   | 'websocket-tls'
   | 'use-cases'
   | 'when-to-use'

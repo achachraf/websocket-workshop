@@ -26,8 +26,8 @@ export default function IntroSlide() {
       <div className="flex gap-4 items-center mt-8">
         <div className="w-32 h-1 bg-gradient-to-r from-purple-500 to-transparent rounded-full"></div>
         <div className="animate-bounce">
-          <Image
-            src="/gazelle.png"
+          <img
+            src="./gazelle.png"
             alt="Gazelle"
             width={96}
             height={96}

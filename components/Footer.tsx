@@ -7,8 +7,8 @@ export default function Footer() {
     <footer className="bg-white border-t border-gray-200 py-6 px-8">
       <div className="container mx-auto flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Image
-            src="/Logo_Kereval_WR.png"
+          <img
+            src="./Logo_Kereval_WR.png"
             alt="Kereval Logo"
             width={40}
             height={40}

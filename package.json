@@ -1,16 +1,37 @@
 {
   "name": "websocket-presentation",
   "version": "0.1.0",
+  "description": "Interactive WebSocket Presentation",
+  "author": {
+    "name": "Your Name",
+    "email": "your.email@example.com"
+  },
+  "homepage": "https://github.com/yourusername/websocket-presentation",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/websocket-presentation.git"
+  },
   "private": true,
+  "main": "electron/main.js",
   "scripts": {
     "dev": "next dev -H 0.0.0.0",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "electron": "electron .",
+    "electron:dev": "concurrently \"npm run dev\" \"wait-on http://localhost:3000 && electron .\"",
+    "export": "next build",
+    "dist": "npm run export && electron-builder",
+    "dist:linux": "npm run export && electron-builder --linux",
+    "dist:win": "npm run export && electron-builder --win",
+    "dist:mac": "npm run export && electron-builder --mac"
   },
   "dependencies": {
     "@types/react-syntax-highlighter": "^15.5.13",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^3.0.3",
     "next": "16.0.0",
+    "puppeteer": "^24.29.1",
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "react-syntax-highlighter": "^16.1.0"
@@ -20,9 +41,52 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "electron": "^39.1.1",
+    "electron-builder": "^26.0.12",
+    "electron-is-dev": "^3.0.1",
     "eslint": "^9",
     "eslint-config-next": "16.0.0",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "build": {
+    "appId": "com.websocket.presentation",
+    "productName": "WebSocket Presentation",
+    "publish": null,
+    "files": [
+      "electron/**/*",
+      "out/**/*",
+      "app/icon.png"
+    ],
+    "asarUnpack": [
+      "out/**/*"
+    ],
+    "directories": {
+      "buildResources": "assets",
+      "output": "dist"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Office",
+      "icon": "app/icon.png"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "app/icon.png"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "icon": "app/icon.png",
+      "category": "public.app-category.productivity"
+    }
   }
 }

@@ -19,6 +19,7 @@ const slides: SlideType[] = [
   'websocket-tls',
   'websocket-advanced',
   'websocket-auth',
+  'websocket-pingpong',
   'use-cases',
   'when-to-use',
   'java-implementation',

@@ -29,7 +29,7 @@ const defaultContent = {
     problem3Desc: 'Headers HTTP répétés à chaque requête',
     solutionsTitle: 'La Solution WebSocket',
     solution1Title: 'Communication instantanée',
-    solution1Desc: 'Le serveur pousse les données dès qu\'elles sont disponibles',
+    solution1Desc: 'Les données sont poussées dès qu\'elles sont dispo',
     solution2Title: 'Connexion persistante',
     solution2Desc: 'Une seule connexion pour tous les échanges',
     solution3Title: 'Performances optimales',
@@ -313,6 +313,10 @@ const defaultContent = {
     urlExample: 'ws://localhost:8080/chat',
     versionLabel: 'Version Min.',
     versionInfo: 'Java 11+, Jakarta EE 8+',
+  },
+  wsPingPong: {
+    title: 'Ping/Pong : Usage et Limitations',
+    subtitle: 'Comprendre la différence entre ping/pong protocole et heartbeats applicatifs',
   },
   polling: {
     title: 'Le Polling HTTP',
